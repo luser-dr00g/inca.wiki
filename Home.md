@@ -1,0 +1,108 @@
+Welcome to the inca wiki!
+
+Inca is a dialect of APL mapped to the ascii character set, conceptually similar to J. 
+
+Inca presents a tab as a prompt for an expression. An expression can be a single scalar value of integer, floating-point or character type. 
+
+`josh@Z1 ~/inca`
+`$ ./inca2`
+        `5`
+`5 `
+        `72.27`
+`72.270000 `
+        `'A'`
+`A`
+
+An expression can also be a vector of numbers or characters.
+
+`        2 3 4 9 181`
+`2 3 4 9 181 `
+        `'a vector of characters'`
+`a vector of characters`
+
+An expression can be a monadic function receiving an expression as input.
+
+`        -1 2 3`
+`-1 -2 -3 `
+        `|-1 2 3`
+`1 2 3 `
+
+Monadic functions include `!` not, `#` shape, `*` sign of, `+` identity, `,` ravel, `-` negate, `;` execute, `<` box, `>` unbox, `@` reverse, `[` floor, `]` ceiling, `_` file, ``` transpose, `{` size, `|` absolute value, `~` iota. 
+
+An expression can be a dyadic function applied to two expressions.
+
+`        1 2 3+4 5 6`
+`5 7 9 `
+        `1 2 3+6 5 4`
+`7 7 7 `
+
+Dyadic functions include `!` not equal, `#` reshape, `$` or, `%` divide, `&` and, `*` times, `+` plus, `,` cat, `-` minus, `.` dot product, `/` compress, `<` less than, `=` equal, `>` greater than, `@` rotate, `[` minimum, `\` expand, `]` maximum, `^` power, `_` file, ``` transpose, `{` from, `|` modulus, `~` find. 
+
+Certain dyadic functions can be called monadically and will use an implicit "identity element" for the left argument. In particular, the power function `^` called monadically yields powers of e.
+
+The value of an expression can be assigned to a variable, an Upper- or Lowercase letter. Normally, the result is not printed to the screen. But printing can be forced by prefixing the `+` monadic function.
+
+`        a<2 4 6 8`
+        `+b<1 2 3 4`
+`1 2 3 4 `
+
+For assignment, the angle-bracket `<` must immediately follow the variable name. Otherwise the angle-bracket is interpreted as the dyadic function _less than_. 
+
+`        a <b`
+`0 0 0 0 `
+        `b <a`
+`1 1 1 1 `
+
+A function may also be combined with an operator which alters or employs the function. The result of the combination of function and operator is a derived function. 
+
+There are monadic operators which produce a monadic derived function: `f/` reduce using f, `f\` scan using f, `f_` apply f along first axis, `f!` not f, and the unusual operator `@` figurative transpose. `.@` identity transpose, `-@` horizontal transpose, `|@` vertical transpose, `\@` y=x transpose, `/@` y=-x transpose, `+` horz + vert transpose, `>` horz + y=x transpose, `<` horz + y=-x transpose.
+
+There are monadic operators which produce a dyadic derived function: 'f*` power using f, `f!` not f, `f.` jot-dot function table, and the unusual `=` operator. `==` is the same as `=`, `!=` is the same as `!`, `<=` less than or equal, `>=` greater than or equal.
+
+There are dyadic operators which produce a dyadic derived function: `f&g` f of g f(g(x,y)), `f.g` f/(x)g(y) for rows of x (or first axis) and columns of y (or last axis).
+
+A derived function can combine with an operator just as a basic function can. For the monadic-op/dyadic-func `f*` power using f, the star can chain to produce higher _levels_ of powering. (Not sure of the real math terminology for this.)
+
+`./inca2`
+        `2**3`
+`8 `
+        `2***3`
+`16 `
+        `2****3`
+`65536 `
+`        2*2*2`
+`8 `
+        `2**2**2`
+`16 `
+        `2***2***2`
+`65536 `
+
+"User" functions can be constructed using colon `:` and consumes the entire remaining expression. If assigning a function to a variable, the angle-bracket may be elided. 
+
+The variable `F` is predefined to the factorial function which calls itself recursively `F:;>(y!0){(<'1'),<'y*Fy-1'`. When called, the right argument is available to the function in the _y_ variable. First y is compared to 0. If equal to zero, it extracts the string `'1'` from a box-array of strings and executes that, producing the number 1. If not equal to zero, it extracts the string `'y*Fy-1'` and executes that, which makes the recursive call to F.
+
+The variable `P` is predefined to the polynomial function `P:+/x*y^~(:+/y=y)x` which contains an unnamed sub-function `(:+/y=y)` to count elements of x (called y within the sub-function since it is the right argument there).
+
+The variable `B` is predefined to the base-decode function, which uses a sub-function W to produce a Weight vector from a rank vector. 
+
+`W:((~+/y=y)<.(~+/y=y))*./y`
+`B:(W(#y)#x).y`
+
+`B` reshapes its left argument to match the shape of the right argument `(#y)#x`, computes the weighting vector `W`, and then finally a dot-product `.` which could also be written `+.*`. `B` is actually defined with `W` as an unnamed subfunction, so `W` can be reused without affecting `B`.
+
+`2 B 1 0 1 0`
+`10 `
+        `2 B 1 1 0 0 1 1 0 0`
+`204 `
+        `5 B 2 3 4 0`
+`345 `
+        `7 24 60 60 B 0 2 1 18`
+`7278 `
+
+The variable `D` is predefined to the character vector of the digits `'0123456789'`. The variable `Z` is predefined to the character vector of the ascii character set [0] -> '\0' ... [255] -> '\377'.
+
+The file function is polymorphic as well as polyadic and sometimes magical. With a character-typed right-argument, it opens a file. If no left-argument (ie. file is called monadically), or the left-argument is 1, the file is opened for reading. If the left-argument is 2, the file is opened for writing. If the left-argument is 3, the file is opened for both reading and writing. In all cases of opening a file, a file *token* object is returned. This object may be stored in a variable and/or used as a file function.
+
+With an integer-typed right-argument, it reads from the file. A left-argument provides a count of items to read (default is 1). If the right-argument is 0, it reads (and counts) characters (bytes). If the right-argument is 1, it reads lines. If the count is specified as 0, it reads the entire file (as a single vector if right-arg is 0, as a space-padded matrix if right-arg is 1).
+
+The file may be written by assigning to it. `_<expr`. Care must be taken when the file token is stored in a variable. If `f<2_'scratch'`, then `(f)<~9` writes iota(9) to the file but `f<~9` re-assigns the variable (discarding and closing the file).

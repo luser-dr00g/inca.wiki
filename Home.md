@@ -1,6 +1,6 @@
 Welcome to the inca wiki!
 
-Inca is a dialect of APL mapped to the ascii character set, conceptually similar to J. 
+Inca is a dialect of APL mapped to the ascii character set, conceptually similar to J. `inca.c` implements the first version, which was limited to integers. `inca2.c` implements the new version, with support for multiple types, but homogeneous within an object.
 
 Inca presents a tab as a prompt for an expression. An expression can be a single scalar value of integer, floating-point or character type. 
 

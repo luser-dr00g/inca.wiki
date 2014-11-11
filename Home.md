@@ -27,7 +27,7 @@ An expression can be a monadic function receiving an expression as input.
         `|-1 2 3`
 `1 2 3 `
 
-Monadic functions include `!` not, `#` shape, `*` sign of, `+` identity, `,` ravel, `-` negate, `;` execute, `<` box, `>` unbox, `@` reverse, `[` floor, `]` ceiling, `_` file, ``` transpose, `{` size, `|` absolute value, `~` iota. 
+Monadic functions include `!` not, `#` shape, `*` sign of, `+` identity, `,` ravel, `-` negate, `;` execute, `<` box, `>` unbox, `@` reverse, `[` floor, `]` ceiling, `_` file, `` ` `` transpose, `{` size, `|` absolute value, `~` iota. 
 
 An expression can be a dyadic function applied to two expressions.
 
@@ -36,7 +36,7 @@ An expression can be a dyadic function applied to two expressions.
         `1 2 3+6 5 4`
 `7 7 7 `
 
-Dyadic functions include `!` not equal, `#` reshape, `$` or, `%` divide, `&` and, `*` times, `+` plus, `,` cat, `-` minus, `.` dot product, `/` compress, `<` less than, `=` equal, `>` greater than, `@` rotate, `[` minimum, `\` expand, `]` maximum, `^` power, `_` file, ``` transpose, `{` from, `|` modulus, `~` find. 
+Dyadic functions include `!` not equal, `#` reshape, `$` or, `%` divide, `&` and, `*` times, `+` plus, `,` cat, `-` minus, `.` dot product, `/` compress, `<` less than, `=` equal, `>` greater than, `@` rotate, `[` minimum, `\` expand, `]` maximum, `^` power, `_` file, `` ` `` transpose, `{` from, `|` modulus, `~` find. 
 
 Certain dyadic functions can be called monadically and will use an implicit "identity element" for the left argument. In particular, the power function `^` called monadically yields powers of e.
 
@@ -106,3 +106,11 @@ The file function is polymorphic as well as polyadic and sometimes magical. With
 With an integer-typed right-argument, it reads from the file. A left-argument provides a count of items to read (default is 1). If the right-argument is 0, it reads (and counts) characters (bytes). If the right-argument is 1, it reads lines. If the count is specified as 0, it reads the entire file (as a single vector if right-arg is 0, as a space-padded matrix if right-arg is 1).
 
 The file may be written by assigning to it. `_<expr`. Care must be taken when the file token is stored in a variable. If `f<2_'scratch'`, then `(f)<~9` writes iota(9) to the file but `f<~9` re-assigns the variable (discarding and closing the file).
+
+Copy a file:
+
+`(2_'teapot2')<0(_'teapot')0`
+
+Copy a file, padding lines with space to the width of the longest line:
+
+`(2_'teapot3')<0(_'teapot')1`

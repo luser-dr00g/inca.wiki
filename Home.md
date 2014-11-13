@@ -42,13 +42,13 @@ An expression can be a dyadic function applied to two expressions.
             1 2 3+6 5 4
     7 7 7 
 
-Dyadic functions include `!` not equal, `#` reshape, `$` or, `%` divide, `&` and, `*` times, `+` plus, `,` cat, `-` minus, `.` dot product, `/` compress, `<` less than, `=` equal, `>` greater than, `@` rotate, `[` minimum, `\` expand, `]` maximum, `^` power, `_` file, `` ` `` transpose, `{` from, `|` modulus, `~` find. 
+Dyadic functions include `!` not equal, `#` reshape, `$` or, `%` divide, `&` and, `*` times, `+` plus, `,` cat, `-` minus, `.` logarithm, `/` compress, `<` less than, `=` equal, `>` greater than, `@` rotate, `[` minimum, `\` expand, `]` maximum, `^` power, `_` file, `` ` `` transpose, `{` from, `|` modulus, `~` find. 
 
 Certain dyadic functions can be called monadically and will use an implicit "identity element" for the left argument. The type of the identity element matches the type of the right argument. In particular, the power function `^` called monadically yields powers of e if the right argument is type DBL (floating-point double), and yields powers of 2 if the right argument is integer typed. 
 
 ##Variable assignment
 
-The value of an expression can be assigned to a variable, an Upper- or Lowercase letter. Normally, the result is not printed to the screen. But printing can be forced by prefixing the `+` monadic function.
+The value of an expression can be assigned to a variable, an Upper- or lowercase letter. Normally, the result is not printed to the screen. But printing can be forced by prefixing the `+` monadic function.
 
             a<2 4 6 8
             +b<1 2 3 4
@@ -69,7 +69,7 @@ There are monadic operators which produce a monadic derived function: `f/` reduc
 
 There are monadic operators which produce a dyadic derived function: 'f*` power using f, `f!` not f, `f.` jot-dot function table, and the unusual `=` operator. `==` is the same as `=`, `!=` is the same as `!`, `<=` less than or equal, `>=` greater than or equal.
 
-There are dyadic operators which produce a dyadic derived function: `f&g` f of g f(g(x,y)), `f.g` f/(x)g(y) for rows of x (or first axis) and columns of y (or last axis).
+There are dyadic operators which produce a dyadic derived function: `f&g` f of g f(g(x,y)), `f.g` f/ (x)g(y) for rows of x (or first axis) and columns of y (or last axis).
 
 A derived function can combine with an operator just as a basic function can. For the monadic-op/dyadic-func `f*` power using f, the star can chain to produce higher _levels_ of powering. (Not sure of the real math terminology for this.)
 
@@ -98,9 +98,9 @@ The variable `P` is predefined to the polynomial function `P:+/x*y^~(:+/y=y)x` w
 The variable `B` is predefined to the base-decode function, which uses a sub-function W to produce a Weight vector from a rank vector. 
 
     W:((~+/y=y)<.(~+/y=y))*./y
-    B:(W(#y)#x).y
+    B:(W(#y)#x)+.*y
 
-`B` reshapes its left argument to match the shape of the right argument `(#y)#x`, computes the weighting vector `W`, and then finally a dot-product `.` which could also be written `+.*`. `B` is actually defined with `W` as an unnamed subfunction, so `W` can be reused without affecting `B`.
+`B` reshapes its left argument to match the shape of the right argument `(#y)#x`, computes the weighting vector `W`, and then finally a dot-product `+.*`. `B` is actually defined with `W` as an unnamed subfunction, so `W` can be reused without affecting `B`.
 
     2 B 1 0 1 0
     10 

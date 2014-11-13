@@ -38,7 +38,7 @@ An expression can be a dyadic function applied to two expressions.
 
 Dyadic functions include `!` not equal, `#` reshape, `$` or, `%` divide, `&` and, `*` times, `+` plus, `,` cat, `-` minus, `.` dot product, `/` compress, `<` less than, `=` equal, `>` greater than, `@` rotate, `[` minimum, `\` expand, `]` maximum, `^` power, `_` file, `` ` `` transpose, `{` from, `|` modulus, `~` find. 
 
-Certain dyadic functions can be called monadically and will use an implicit "identity element" for the left argument. In particular, the power function `^` called monadically yields powers of e.
+Certain dyadic functions can be called monadically and will use an implicit "identity element" for the left argument. The type of the identity element matches the type of the right argument. In particular, the power function `^` called monadically yields powers of e if the right argument is type DBL (floating-point double), and yields powers of 2 if the right argument is integer typed. 
 
 The value of an expression can be assigned to a variable, an Upper- or Lowercase letter. Normally, the result is not printed to the screen. But printing can be forced by prefixing the `+` monadic function.
 

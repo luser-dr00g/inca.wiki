@@ -1,6 +1,10 @@
+#Inca
+
 Welcome to the inca wiki!
 
 Inca is a dialect of APL mapped to the ascii character set, conceptually similar to J. `inca.c` implements the first version, which was limited to integers. `inca2.c` implements the new version, with support for multiple types, but homogeneous within an object.
+
+## Data types
 
 Inca presents a tab as a prompt for an expression. An expression can be a single scalar value of integer, floating-point or character type. 
 
@@ -19,6 +23,8 @@ An expression can also be a vector of numbers or characters.
     2 3 4 9 181 
             'a vector of characters'
     a vector of characters
+
+##Basic Functions
 
 An expression can be a monadic function receiving an expression as input.
 
@@ -40,6 +46,8 @@ Dyadic functions include `!` not equal, `#` reshape, `$` or, `%` divide, `&` and
 
 Certain dyadic functions can be called monadically and will use an implicit "identity element" for the left argument. The type of the identity element matches the type of the right argument. In particular, the power function `^` called monadically yields powers of e if the right argument is type DBL (floating-point double), and yields powers of 2 if the right argument is integer typed. 
 
+##Variable assignment
+
 The value of an expression can be assigned to a variable, an Upper- or Lowercase letter. Normally, the result is not printed to the screen. But printing can be forced by prefixing the `+` monadic function.
 
             a<2 4 6 8
@@ -52,6 +60,8 @@ For assignment, the angle-bracket `<` must immediately follow the variable name.
     0 0 0 0 
             b <a
     1 1 1 1 
+
+##Operators
 
 A function may also be combined with an operator which alters or employs the function. The result of the combination of function and operator is a derived function. 
 
@@ -77,6 +87,8 @@ A derived function can combine with an operator just as a basic function can. Fo
             2***2***2
     65536 
 
+##Defining user functions
+
 "User" functions can be constructed using colon `:` and consumes the entire remaining expression. If assigning a function to a variable, the angle-bracket may be elided. 
 
 The variable `F` is predefined to the factorial function which calls itself recursively `F:;>(y!0){(<'1'),<'y*Fy-1'`. When called, the right argument is available to the function in the _y_ variable. First y is compared to 0. If equal to zero, it extracts the string `'1'` from a box-array of strings and executes that, producing the number 1. If not equal to zero, it extracts the string `'y*Fy-1'` and executes that, which makes the recursive call to F.
@@ -100,6 +112,8 @@ The variable `B` is predefined to the base-decode function, which uses a sub-fun
     7278 
 
 The variable `D` is predefined to the character vector of the digits `'0123456789'`. The variable `Z` is predefined to the character vector of the ascii character set [0] -> '\0' ... [255] -> '\377'.
+
+##File I/O
 
 The file function is polymorphic as well as polyadic and sometimes magical. With a character-typed right-argument, it opens a file. If no left-argument (ie. file is called monadically), or the left-argument is 1, the file is opened for reading. If the left-argument is 2, the file is opened for writing. If the left-argument is 3, the file is opened for both reading and writing. In all cases of opening a file, a file *token* object is returned. This object may be stored in a variable and/or used as a file function.
 

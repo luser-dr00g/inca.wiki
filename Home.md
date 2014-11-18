@@ -67,7 +67,7 @@ A function may also be combined with an operator which alters or employs the fun
 
 There are monadic operators which produce a monadic derived function: `f/` reduce using f, `f\` scan using f, `f_` apply f along first axis, `f!` not f, and the unusual operator `@` figurative transpose. `.@` identity transpose, `-@` horizontal transpose, `|@` vertical transpose, `\@` y=x transpose, `/@` y=-x transpose, `+@` horz + vert transpose, `>@` horz + y=x transpose, `<@` horz + y=-x transpose.
 
-There are monadic operators which produce a dyadic derived function: 'f*` power using f, `f!` not f, `f.` jot-dot function table, and the unusual `=` operator. `==` is the same as `=`, `!=` is the same as `!`, `<=` less than or equal, `>=` greater than or equal.
+There are monadic operators which produce a dyadic derived function: `f*` power using f, `f!` not f, `f.` jot-dot function table, and the unusual `=` operator. `==` is the same as `=`, `!=` is the same as `!`, `<=` less than or equal, `>=` greater than or equal.
 
 There are dyadic operators which produce a dyadic derived function: `f&g` f of g f(g(x,y)), `f.g` f/ (x)g(y) for rows of x (or first axis) and columns of y (or last axis).
 

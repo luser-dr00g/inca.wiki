@@ -61,6 +61,8 @@ For assignment, the angle-bracket `<` must immediately follow the variable name.
             b <a
     1 1 1 1 
 
+For larger expressions, evaluation always proceeds right-to-left. That is, `x+y*z^w` <==> `x+(y*(z^w))`. The right argument of a function is the entire expression to the right of it. Unlike J which uses a reverse-stack to actually execute right-to-left, inca proceeds left-to-right and recursively evaluates the remaining string for the right argument before calling a function.
+
 ##Operators
 
 A function may also be combined with an operator which alters or employs the function. The result of the combination of function and operator is a derived function. 
@@ -110,6 +112,8 @@ The variable `B` is predefined to the base-decode function, which uses a sub-fun
     345 
             7 24 60 60 B 0 2 1 18
     7278 
+
+The variable `N` is predefined to the base encode function (for a scalar base, I don't think it works for mixed-radix) `N:x|y%.x^~1+[]/x.y`. x mod ( y division-table ( x power ( iota ( 1 plus ( floor ( max over ( x log y ))))))). 
 
 The variable `D` is predefined to the character vector of the digits `'0123456789'`. The variable `Z` is predefined to the character vector of the ascii character set [0] -> '\0' ... [255] -> '\377'.
 

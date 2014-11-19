@@ -91,7 +91,7 @@ A derived function can combine with an operator just as a basic function can. Fo
 
 ##Defining user functions
 
-"User" functions can be constructed using colon `:` and consumes the entire remaining expression. If assigning a function to a variable, the angle-bracket may be elided. 
+"User" functions can be constructed using colon `:` and consumes the entire remaining expression. If assigning a function to a variable, the angle-bracket may be elided. A function may also be used immediately, without needing to be assigned to a variable, eg. `4(:x+y)5` <==> `4+5`.
 
 The variable `F` is predefined to the factorial function which calls itself recursively `F:;>(y!0){(<'1'),<'y*Fy-1'`. When called, the right argument is available to the function in the _y_ variable. First y is compared to 0. If equal to zero, it extracts the string `'1'` from a box-array of strings and executes that, producing the number 1. If not equal to zero, it extracts the string `'y*Fy-1'` and executes that, which makes the recursive call to F.
 

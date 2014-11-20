@@ -73,7 +73,7 @@ There are monadic operators which produce a dyadic derived function: `f*` power 
 
 There are dyadic operators which produce a dyadic derived function: `f&g` f of g f(g(x,y)), `f.g` f/ (x)g(y) for rows of x (or first axis) and columns of y (or last axis).
 
-A derived function can combine with an operator just as a basic function can. For the monadic-op/dyadic-func `f*` power using f, the star can chain to produce higher _levels_ of powering. (Not sure of the real math terminology for this.)
+A derived function can combine with an operator just as a basic function can. For the monadic-op/dyadic-func `f*` power using f, the star can chain to produce higher _levels_ of powering. (Not sure of the real math terminology for this. _Edit:_ https://en.wikipedia.org/wiki/Hyperoperation)
 
     ./inca2
             2**3

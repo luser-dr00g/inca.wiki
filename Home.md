@@ -71,6 +71,15 @@ There are monadic operators which produce a monadic derived function: `f/` reduc
 
 There are monadic operators which produce a dyadic derived function: `f*` power using f, `f!` not f, `f.` jot-dot function table, and the unusual `=` operator. `==` is the same as `=`, `!=` is the same as `!`, `<=` less than or equal, `>=` greater than or equal.
 
+A special case of `f.` (jot-dot) is `..` dot-dot. Which produces a scaled iota vector.
+
+            0..5
+    0 1 2 3 4 5 
+            5..0
+    5 4 3 2 1 0 
+            (-2)..(-12)
+    -2 -3 -4 -5 -6 -7 -8 -9 -10 -11 -12 
+
 There are dyadic operators which produce a dyadic derived function: `f&g` f of g f(g(x,y)), `f.g` f/ (x)g(y) for rows of x (or first axis) and columns of y (or last axis).
 
 A derived function can combine with an operator just as a basic function can. For the monadic-op/dyadic-func `f*` power using f, the star can chain to produce higher _levels_ of powering. (Not sure of the real math terminology for this. _Edit:_ https://en.wikipedia.org/wiki/Hyperoperation)

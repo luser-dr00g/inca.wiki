@@ -2,7 +2,7 @@
 
 Welcome to the inca wiki!
 
-Inca is a dialect of APL mapped to the ascii character set, conceptually similar to J. `inca.c` implements the first version, which was limited to integers. `inca2.c` implements the new version, with support for multiple types, but homogeneous within an object.
+Inca is a dialect of APL mapped to the ascii character set, conceptually similar to J (although significantly less developed). `inca.c` implements the first version, which was limited to integers. `inca2.c` implements the new version, with support for multiple types, but homogeneous within an object. This document describes inca2 only.
 
 ## Data types
 
@@ -17,7 +17,7 @@ Inca presents a tab as a prompt for an expression. An expression can be a single
             'A'
     A
 
-An expression can also be a vector of numbers or characters.
+An expression can also be a vector of numbers (delimited by space) or characters (enclosed in single-quotes).
 
             2 3 4 9 181
     2 3 4 9 181 
@@ -80,6 +80,8 @@ A special case of `f.` (jot-dot) is `..` dot-dot. Which produces a scaled iota v
             (-2)..(-12)
     -2 -3 -4 -5 -6 -7 -8 -9 -10 -11 -12 
 
+If you need to do a jot-dot `f.` with logarithm `.`, you'll have to hide it in a user function `(:x.y).`.
+
 There are dyadic operators which produce a dyadic derived function: `f&g` f of g f(g(x,y)), `f.g` f/ (x)g(y) for rows of x (or first axis) and columns of y (or last axis).
 
 A derived function can combine with an operator just as a basic function can. For the monadic-op/dyadic-func `f*` power using f, the star can chain to produce higher _levels_ of powering. (Not sure of the real math terminology for this. _Edit:_ https://en.wikipedia.org/wiki/Hyperoperation)
@@ -100,9 +102,9 @@ A derived function can combine with an operator just as a basic function can. Fo
 
 ##Defining user functions
 
-"User" functions can be constructed using colon `:` and consumes the entire remaining expression. If assigning a function to a variable, the angle-bracket may be elided. A function may also be used immediately, without needing to be assigned to a variable, eg. `4(:x+y)5` <==> `4+5`.
+"User" functions can be constructed using colon `:` and consumes the entire remaining expression. If assigning a function to a variable, the angle-bracket may be elided. A function may also be used immediately, without needing to be assigned to a variable, like a lambda, eg. `4(:x+y)5` <==> `4+5`.
 
-The variable `F` is predefined to the factorial function which calls itself recursively `F:;>(y!0){(<'1'),<'y*Fy-1'`. When called, the right argument is available to the function in the _y_ variable. First y is compared to 0. If equal to zero, it extracts the string `'1'` from a box-array of strings and executes that, producing the number 1. If not equal to zero, it extracts the string `'y*Fy-1'` and executes that, which makes the recursive call to F.
+The variable `F` is predefined to the factorial function which calls itself recursively `F:;>(y!0){(<'1'),<'y*Fy-1'`. When called, the right argument is available to the function in the _y_ variable. First y is compared to 0. If equal to zero, it extracts the string `'1'` from a box-array of strings and executes that, producing the number 1. If not equal to zero, it extracts the string `'y*Fy-1'` and executes that, which makes the recursive call to F. Iverson's technique of constructing a 2D char array would also work, but using boxes saves the programmer the task of manually padding the strings.
 
 The variable `P` is predefined to the polynomial function `P:+/x*y^~(:+/y=y)x` which contains an unnamed sub-function `(:+/y=y)` to count elements of x (called y within the sub-function since it is the right argument there).
 
@@ -122,9 +124,9 @@ The variable `B` is predefined to the base-decode function, which uses a sub-fun
             7 24 60 60 B 0 2 1 18
     7278 
 
-The variable `N` is predefined to the base encode function (for a scalar base, I don't think it works for mixed-radix) `N:x|y%.x^~1+[]/x.y`. x mod ( y division-table ( x power ( iota ( 1 plus ( floor ( max over ( x log y ))))))). 
+The variable `N` is predefined to the base encode function (for a scalar base, I don't think it works for mixed-radix) `N:x|y%.x^~1+[]/x.y`. x mod ( y division-table ( x power ( iota ( 1 plus ( floor ( max over ( x log y ))))))). x mod y division-table x to-the-power-of iota-of 1 plus floor-of max over x log y. 
 
-The variable `D` is predefined to the character vector of the digits `'0123456789'`. The variable `Z` is predefined to the character vector of the ascii character set [0] -> '\0' ... [255] -> '\377'.
+The variable `D` is predefined to the character vector of the digits `'0123456789'`. The variable `Z` is predefined to the character vector of the ascii character set `0{Z` -> '\0' ... `255{Z` -> '\377'.
 
 ##File I/O
 

@@ -35,7 +35,7 @@ An expression can be a monadic function receiving an expression as input.
 
 Monadic functions include `!` not, `#` shape, `*` sign of, `+` identity, `,` ravel, `-` negate, `;` execute, `<` box, `>` unbox, `@` reverse, `[` floor, `]` ceiling, `_` file, `` ` `` transpose, `{` size, `|` absolute value, `~` iota. 
 
-An expression can be a dyadic function applied to two expressions.
+An expression can be a dyadic function applied to two expressions. Note the "space-concatenated" vectors are consumed _greedily_, even to the left of a function. 
 
            1 2 3+4 5 6
     5 7 9 

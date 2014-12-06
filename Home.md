@@ -136,6 +136,18 @@ With an integer-typed right-argument, it reads from the file. A left-argument pr
 
 The file may be written by assigning to it. `_<expr`. Care must be taken when the file token is stored in a variable. If `f<2_'scratch'`, then `(f)<~9` writes iota(9) to the file but `f<~9` re-assigns the variable (discarding and closing the file).
 
+    f<  _ 'filename'   } open file for reading 
+    f< 1 _ 'filename'   } open file for reading 
+    f< 2 _ 'filename'   } open file for writing 
+    f< 3 _ 'filename'   } open file for read+write 
+ 
+     _ 0    } read a char 
+   n _ 0    } read n chars 
+     _ 1    } read a line 
+   n _ 1    } read n lines 
+
+    _< A   } write object A to file 
+
 Copy a file:
 
     (2_'teapot2')<0(_'teapot')0

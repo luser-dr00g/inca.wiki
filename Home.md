@@ -65,7 +65,7 @@ For larger expressions, evaluation always proceeds right-to-left. That is, `x+y*
 
 ##Operators
 
-A function may also be combined with an operator which alters or employs the function. The result of the combination of function and operator is a derived function. 
+A function may also be combined with an operator which alters or employs the function. The result of the combination of function and operator is a derived function. A derived function may itself be combined with operators for higher-level function compositions.
 
 There are monadic operators which produce a monadic derived function: `f/` reduce using f, `f\` scan using f, `f_` apply f along first axis, `f!` not f, and the unusual operator `@` figurative transpose. `.@` identity transpose, `-@` horizontal transpose, `|@` vertical transpose, `\@` y=x transpose, `/@` y=-x transpose, `+@` horz + vert transpose, `>@` horz + y=x transpose, `<@` horz + y=-x transpose.
 

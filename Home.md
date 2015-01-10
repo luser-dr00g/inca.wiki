@@ -140,15 +140,15 @@ The file may be written by assigning to it. `_<expr`. Care must be taken when th
     f< 1 _ 'filename'   } open file for reading 
     f< 2 _ 'filename'   } open file for writing 
     f< 3 _ 'filename'   } open file for read+write 
- 
-     _ 0    } read a char 
-   n _ 0    } read n chars 
-   0 _ 0    } read entire file as a char vector
-     _ 1    } read a line 
-   n _ 1    } read n lines 
-   0 _ 1    } read entire file as a space-padded char matrix
 
-    _< A   } write object A to file 
+         _ 0    } read a char 
+       n _ 0    } read n chars 
+       0 _ 0    } read entire file as a char vector
+         _ 1    } read a line 
+       n _ 1    } read n lines 
+       0 _ 1    } read entire file as a space-padded char matrix
+
+         _< A   } write object A to file 
 
 Copy a file:
 

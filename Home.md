@@ -65,7 +65,7 @@ For larger expressions, evaluation always proceeds right-to-left. That is, `x+y*
 
 ##Operators
 
-A function may also be combined with an operator which alters or employs the function. The result of the combination of function and operator is a derived function. A derived function may itself be combined with operators for higher-level function compositions.
+A function may also be combined with an operator which alters or employs the function. The result of the combination of function and operator is a derived function. A derived function may itself be combined with operator for higher-level function compositions.
 
 There are monadic operators which produce a monadic derived function: `f/` reduce using f, `f\` scan using f, `f_` apply f along first axis, `f!` not f, and the unusual operator `@` figurative transpose. `.@` identity transpose, `-@` horizontal transpose, `|@` vertical transpose, `\@` y=x transpose, `/@` y=-x transpose, `+@` horz + vert transpose, `>@` horz + y=x transpose, `<@` horz + y=-x transpose.
 
@@ -113,7 +113,7 @@ The variable `B` is predefined to the base-decode function, which uses a sub-fun
     W:((~+/y=y)<.(~+/y=y))*./y
     B:(W(#y)#x)+.*y
 
-`B` reshapes its left argument to match the shape of the right argument `(#y)#x`, computes the weighting vector `W`, and then finally a dot-product `+.*`. `B` is actually defined with `W` as an unnamed subfunction, so `W` can be reused without affecting `B`.
+`B` reshapes its left argument to match the shape of the right argument `(#y)#x`, computes the weighting vector `W`, and then finally a dot-product `+.*`. `W` is actually defined with `B` as an unnamed subfunction, so `W` can be reused without affecting `B`.
 
     2 B 1 0 1 0
     10 
@@ -136,6 +136,8 @@ With an integer-typed right-argument, it reads from the file. A left-argument pr
 
 The file may be written by assigning to it. `_<expr`. Care must be taken when the file token is stored in a variable. If `f<2_'scratch'`, then `(f)<~9` writes iota(9) to the file but `f<~9` re-assigns the variable (discarding and closing the file).
 
+If no named files are opened, writing to `_` writes to stdout and reading from `_` reads from stdin.
+
     f<  _ 'filename'   } open file for reading 
     f< 1 _ 'filename'   } open file for reading 
     f< 2 _ 'filename'   } open file for writing 
@@ -148,7 +150,7 @@ The file may be written by assigning to it. `_<expr`. Care must be taken when th
        n _ 1    } read n lines 
        0 _ 1    } read entire file as a space-padded char matrix
 
-         _< A   } write object A to file 
+         _< A   } write (text representation of) object A to file 
 
 Copy a file:
 
